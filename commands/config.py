@@ -53,8 +53,8 @@ def get_default_values() -> tuple[
 
     if config_path.exists() and config_path.read_text():
         config = json.loads(config_path.read_text())
-        homepath = config.get("homepath")
-        ip = config.get("ip")
-        port = config.get("port")
+        homepath = config.get("homepath") or "/"
+        ip = config.get("ip") or ""
+        port = config.get("port") or ""
 
     return homepath, ip, port

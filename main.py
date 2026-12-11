@@ -73,6 +73,7 @@ def main():
                         print()
                         files.transfer(transfer_choice, keys_path)
                     except KeyboardInterrupt:
+                        print()
                         print("Operation canceled.")
                     except Exception as e:
                         text.print_error(str(e))
@@ -112,6 +113,7 @@ def main():
 
                         config.write_to_file(homepath, ip, port)
                     except KeyboardInterrupt:
+                        print()
                         print("Operation canceled.")
                     except Exception as e:
                         text.print_error(str(e))
@@ -120,6 +122,7 @@ def main():
                     try:
                         connection.check(keys_path)
                     except KeyboardInterrupt:
+                        print()
                         print("Operation canceled.")
                     except Exception as e:
                         text.print_error(str(e))
