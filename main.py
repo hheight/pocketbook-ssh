@@ -94,14 +94,6 @@ def main():
                             style=prompt_style,
                         )
 
-                        port = prompt(
-                            [
-                                ("class:key", "PORT: "),
-                            ],
-                            default=default_port,
-                            style=prompt_style,
-                        )
-
                         ip = prompt(
                             [
                                 ("class:key", "IP: "),
@@ -110,7 +102,15 @@ def main():
                             style=prompt_style,
                         )
 
-                        config.write_to_file(homepath, port, ip)
+                        port = prompt(
+                            [
+                                ("class:key", "PORT: "),
+                            ],
+                            default=default_port,
+                            style=prompt_style,
+                        )
+
+                        config.write_to_file(homepath, ip, port)
                     except KeyboardInterrupt:
                         print("Operation canceled.")
                     except Exception as e:

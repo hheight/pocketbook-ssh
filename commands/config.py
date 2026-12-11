@@ -6,13 +6,13 @@ from constants import CONFIG_FILE
 from utils import text
 
 
-def write_to_file(homepath: str, port: str, ip: str) -> None:
+def write_to_file(homepath: str, ip: str, port: str) -> None:
     """
     Write config data to a file.
     """
 
     with open(CONFIG_FILE, "w") as f:
-        f.write(json.dumps({"homepath": homepath, "port": port, "ip": ip}))
+        f.write(json.dumps({"homepath": homepath, "ip": ip, "port": port}))
 
     text.print_success("Config saved successfully.")
 

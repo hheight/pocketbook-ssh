@@ -18,11 +18,13 @@ def show(content: str) -> None:
             )
         case "config":
             print(text.style(text.style("Instructions:", "bold"), "green"))
-            print(" 1. Run KOReader")
-            print(" 2. Open the main menu")
+            print(f" 1. Run KOReader and open {text.style('Top menu', 'yellow')}.")
             print(
-                f" 3. Go to {text.style('Gear', 'yellow')} -> {text.style('Network', 'yellow')} -> {text.style('SSH server', 'yellow')}"
+                f" 2. Press {text.style('File browser', 'yellow')} icon -> {text.style('Settings', 'yellow')} -> {text.style('Home folder settings', 'yellow')} to get home path."
             )
-            print(" 4. Enter the information about the device")
+            print(
+                f" 3. Press {text.style('Gear', 'yellow')} icon -> {text.style('Network', 'yellow')} to get IP and PORT."
+            )
+            print(" 4. Enter the information about the device.")
         case _:
             print("Unknown content")

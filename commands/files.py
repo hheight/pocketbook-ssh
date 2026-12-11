@@ -8,7 +8,7 @@ from prompt_toolkit.styles import Style
 
 from commands import config, connection
 from constants import COMMANDS_FILE
-from utils import text
+from utils import command, text
 
 ROOT_PATH = Path("/")
 path_completer = PathCompleter(only_directories=False, expanduser=True)
@@ -73,7 +73,25 @@ def transfer(action: Literal["download", "upload"], keys_path: Path) -> None:
 
         _write_to_commands_file("put", upload_from_path, upload_to_path)
 
-    _run_commands(keys_path, str(device_port), device_ip)
+    connection.check(keys_path)
+
+    process = command.run(
+        "sftp",
+        "-b",
+        COMMANDS_FILE,
+        "-i",
+        f"{keys_path}/ecdsa",
+        "-P",
+        str(str(device_port)),
+        f"reader@{device_ip}",
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+
+    _, stderr_data = process.communicate()
+    if process.returncode != 0:
+        raise Exception(f"{text.style(stderr_data, 'red')}")
+
     text.print_success("Transfer completed successfully.")
 
 
@@ -84,29 +102,3 @@ def _write_to_commands_file(
 
     with open(COMMANDS_FILE, "w") as f:
         f.write(f'progress\n{command} -r "{from_path}" "{to_path}"\nbye')
-
-
-def _run_commands(keys_path: Path, port: str, ip: str) -> None:
-    """Run commands from a file using subprocess."""
-
-    connection.ensure_connection(
-        keys_path, port, ip, message="Connecting to PocketBook"
-    )
-
-    process = subprocess.Popen(
-        [
-            "sftp",
-            "-b",
-            COMMANDS_FILE,
-            "-i",
-            f"{keys_path}/ecdsa",
-            "-P",
-            str(port),
-            f"reader@{ip}",
-        ]
-    )
-
-    if process.wait() != 0:
-        raise Exception(
-            f"{text.style('SFTP failed', 'red')} (code {process.returncode})"
-        )
